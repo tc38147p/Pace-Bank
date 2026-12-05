@@ -1,5 +1,6 @@
 import java.util.Scanner;
 
+
 public class Main {
     public static void main(String[] args) {
         BankSystem bank = new BankSystem();
@@ -9,11 +10,15 @@ public class Main {
         while (true) {
             if (currentUser == null) {
                 // --- LOGGED OUT MENU ---
-                System.out.println("\n=== WELCOME TO THE BANK ===");
+                System.out.println("\n=== WELCOME TO PACE BANK ===");
+                
+                pause(1000);
+                
                 System.out.println("1. Create an Account");
                 System.out.println("2. Log In");
                 System.out.println("3. Exit");
                 System.out.print("Choose an option: ");
+                
                 String choice = scanner.nextLine();
 
                 if (choice.equals("1")) {
@@ -46,6 +51,7 @@ public class Main {
 
             } else {
                 // --- LOGGED IN DASHBOARD ---
+                pause(1000);
                 System.out.println("\n=== ACCOUNT DASHBOARD (" + currentUser.getName() + " | #" + currentUser.getAccountNumber() + ") ===");
                 System.out.println("1. Check Balance");
                 System.out.println("2. Log Out");
@@ -64,4 +70,14 @@ public class Main {
         }
         scanner.close();
     }
+
+    private static void pause(int milliseconds) {
+        try {
+            Thread.sleep(milliseconds);
+        } catch (InterruptedException e) {
+            Thread.currentThread().interrupt();
+        }
+    }
 }
+
+//2
