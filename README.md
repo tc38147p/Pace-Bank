@@ -1,3 +1,5 @@
+<img width="1408" height="768" alt="download" src="https://github.com/user-attachments/assets/7a43f290-800f-4263-b3c8-dfdcea354dc0" />
+
 Final Project CS 241
 
 Pace Bank is a simple command-line Java app built to work like a mobile bank account for students and everyday users. 
