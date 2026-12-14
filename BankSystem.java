@@ -7,21 +7,34 @@ import java.io.IOException;
 import java.util.HashMap;
 import java.util.LinkedList;
 import java.util.Queue;
+import java.nio.file.Path; // JUnit tests
+import java.nio.file.Paths;
 
 public class BankSystem {
-    private static final String USERS_FILE = "users.txt";
-    private static final String TRANSACTIONS_FILE = "transactions.txt";
+    private final File usersFile;
+    private final File transactionsFile;
     private HashMap<String, User> usersByAccountNum;
     private HashMap<String, User> usersByName;
     private Queue<TransferRequest> transferQueue;
     private int nextAccountNumber = 1001;
 
-    public BankSystem() {
+    public BankSystem() { // Updated version of JUnit testing
+        this(Paths.get("."));
+    }
+
+    public BankSystem(Path dataDirectory) { // Updated version for JUnit testing - dan
+
+        usersFile = dataDirectory.resolve("transactions.txt").toFile();
+
+        transactionsFile = dataDirectory.resolve("transaction.txt").toFile();
+
         usersByAccountNum = new HashMap<>();
         usersByName = new HashMap<>();
         transferQueue = new LinkedList<>();
+
         loadUsersFromFile();
         loadTransactionsFromFile();
+
     }
 
     // 1. Create an Account
@@ -126,7 +139,7 @@ public class BankSystem {
     }
 
     public void saveUsersToFile() {
-        try (BufferedWriter writer = new BufferedWriter(new FileWriter(USERS_FILE))) {
+        try (BufferedWriter writer = new BufferedWriter(new FileWriter(usersFile))) {
             for (User user : usersByAccountNum.values()) {
                 writer.write(user.getAccountNumber() + "," +
                              user.getName() + "," +
@@ -140,7 +153,7 @@ public class BankSystem {
     }
 
     private void loadUsersFromFile() {
-        File file = new File(USERS_FILE);
+        File file = usersFile;
         if (!file.exists()) {
             return;
         }
@@ -171,7 +184,7 @@ public class BankSystem {
     }
 
     public void saveTransactionsToFile() {
-        try (BufferedWriter writer = new BufferedWriter(new FileWriter(TRANSACTIONS_FILE))) {
+        try (BufferedWriter writer = new BufferedWriter(new FileWriter(transactionsFile))) {
             for (User user : usersByAccountNum.values()) {
                 // Iterates from bottom (oldest) to top (newest) of Stack
                 for (Transaction t : user.getTransactionHistory()) {
@@ -189,7 +202,7 @@ public class BankSystem {
     }
 
     private void loadTransactionsFromFile() {
-        File file = new File(TRANSACTIONS_FILE);
+        File file = transactionsFile;
         if (!file.exists()) {
             return;
         }

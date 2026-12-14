@@ -1,1 +1,2 @@
+1002,Daniel,danscience,1000.0
 1001,ty,2029pace,200000.0
