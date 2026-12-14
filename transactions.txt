@@ -1,2 +1,3 @@
+1003,Chris,1234,1000.0
 1002,Daniel,123,0.0
 1001,Dan,dansceince,0.0
